@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomShop – Step Into Style</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; }
+
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-card:hover .wishlist-btn { opacity: 1; }
+    .product-overlay {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .wishlist-btn {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .cart-bounce { animation: cartPop 0.15s ease; }
+    @keyframes cartPop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(0.93); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- ── NAV ── -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 flex items-center gap-8 h-16">
+
+      <!-- Logo -->
+      <a href="#" class="text-xl font-bold tracking-tight shrink-0">
+        BLOOM<span class="text-amber-500">SHOP</span>
+      </a>
+
+      <!-- Contact link -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-700">
+        <a href="#" class="hover:text-gray-900 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Search -->
+      <div class="flex-1 flex justify-center">
+        <div class="relative w-full max-w-lg">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            placeholder="Search products..."
+            class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent bg-gray-50"
+          />
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4 shrink-0">
+        <!-- Cart -->
+        <button class="relative p-2 hover:bg-gray-100 rounded-full transition-colors" id="cartBtn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="absolute -top-0.5 -right-0.5 bg-amber-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center" id="cartCount">0</span>
+        </button>
+        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors">Sign In</a>
+        <a href="#" class="text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-white px-4 py-2 rounded-full transition-colors">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="bg-white pt-16 pb-12 text-center">
+    <h1 class="text-5xl font-bold text-amber-500 mb-4 leading-tight">Step Into Style</h1>
+    <p class="text-gray-600 text-lg max-w-md mx-auto leading-relaxed">
+      Discover our latest collection of premium sneakers — comfort, design, and performance in every pair.
+    </p>
+  </section>
+
+  <!-- ── PRODUCTS GRID ── -->
+  <main class="max-w-7xl mx-auto px-6 pb-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="productsGrid">
+
+      <!-- Products injected by JS -->
+
+    </div>
+  </main>
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="bg-white border-t border-gray-100 py-16 text-center">
+    <h2 class="text-2xl font-bold text-gray-900 mb-3">Stay in the loop</h2>
+    <p class="text-gray-500 text-sm mb-7 max-w-md mx-auto">
+      Subscribe to our newsletter for exclusive offers, new arrivals, and style inspiration.
+    </p>
+    <div class="flex justify-center">
+      <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full pl-5 pr-1 py-1 w-full max-w-sm shadow-sm">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          class="flex-1 bg-transparent text-sm focus:outline-none text-gray-700 placeholder-gray-400"
+        />
+        <button class="bg-amber-500 hover:bg-amber-400 text-white w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="bg-white border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
+
+        <!-- Brand col -->
+        <div class="md:col-span-1">
+          <a href="#" class="text-xl font-bold tracking-tight">
+            BLOOM<span class="text-amber-500">SHOP</span>
+          </a>
+          <p class="text-gray-500 text-sm mt-3 leading-relaxed">
+            Discover unique products that inspire your lifestyle. Quality craftsmanship meets modern design.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-gray-500">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-0.5 shrink-0 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              123 Fashion Street, Style City, SC 12345
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +1 (555) 123-4567
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              hello@bloomshop.com
+            </li>
+          </ul>
+          <!-- Social icons -->
+          <div class="flex gap-3 mt-6">
+            <!-- Facebook -->
+            <a href="#" class="w-8 h-8 border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:border-gray-400 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <!-- Twitter -->
+            <a href="#" class="w-8 h-8 border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:border-gray-400 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="w-8 h-8 border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:border-gray-400 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- GitHub -->
+            <a href="#" class="w-8 h-8 border border-gray-200 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:border-gray-400 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Link columns -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 mb-4">Shop</h4>
+          <ul class="space-y-3 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-900 transition-colors">All Products</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">New Arrivals</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Sale</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Featured</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 mb-4">Customer Care</h4>
+          <ul class="space-y-3 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Contact Us</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Shipping Info</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Returns &amp; Exchanges</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 mb-4">Company</h4>
+          <ul class="space-y-3 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-900 transition-colors">About Us</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Blog</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gray-900 mb-4">Legal</h4>
+          <ul class="space-y-3 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Terms &amp; Conditions</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-gray-900 transition-colors">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+        <span>© 2025 BloomShop™. All Rights Reserved.</span>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-gray-600 transition-colors">Privacy</a>
+          <a href="#" class="hover:text-gray-600 transition-colors">Terms</a>
+          <a href="#" class="hover:text-gray-600 transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── CART SIDEBAR ── -->
+  <div id="cartSidebar" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" id="cartBackdrop"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between p-5 border-b border-gray-100">
+        <h3 class="font-bold text-lg">Your Cart</h3>
+        <button id="closeCart" class="p-1.5 hover:bg-gray-100 rounded-full transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-4" id="cartItems">
+        <p class="text-gray-400 text-sm text-center pt-10">Your cart is empty.</p>
+      </div>
+      <div class="p-5 border-t border-gray-100">
+        <div class="flex justify-between font-semibold text-lg mb-4">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="w-full bg-amber-500 hover:bg-amber-400 text-white font-semibold py-3 rounded-xl transition-colors">
+          Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── DATA ──
+    const products = [
+      { id:1,  name:'AirFlex Runner',      price:89,  img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80' },
+      { id:2,  name:'Urban Street Pro',    price:99,  img:'https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80' },
+      { id:3,  name:'Classic Court 90s',   price:79,  img:'https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80' },
+      { id:4,  name:'Volt Edge',           price:119, img:'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=600&q=80' },
+      { id:5,  name:'Zenith Flow',         price:129, img:'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80' },
+      { id:6,  name:'Street Vibe Low',     price:69,  img:'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=600&q=80' },
+      { id:7,  name:'Nova Horizon',        price:109, img:'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&q=80' },
+      { id:8,  name:'Pulse React',         price:99,  img:'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=600&q=80' },
+      { id:9,  name:'Core Street Retro',   price:85,  img:'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80' },
+      { id:10, name:'AeroFlex Lite',       price:75,  img:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80' },
+    ];
+
+    // ── STATE ──
+    const cart = {};
+    const wishlist = new Set();
+
+    // ── RENDER PRODUCTS ──
+    const grid = document.getElementById('productsGrid');
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow';
+      card.innerHTML = `
+        <div class="relative overflow-hidden">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-56 object-cover transition-transform duration-500 hover:scale-105" loading="lazy" />
+          <!-- Quick View overlay -->
+          <div class="product-overlay absolute inset-0 bg-black/20 flex items-center justify-center">
+            <button class="bg-amber-500 text-white text-sm font-semibold px-4 py-2 rounded-full flex items-center gap-2 shadow-lg hover:bg-amber-400 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Quick View
+            </button>
+          </div>
+          <!-- Wishlist -->
+          <button class="wishlist-btn absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow hover:scale-110 transition-transform" data-id="${p.id}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="heart-${p.id}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold text-gray-900 mb-1">${p.name}</h3>
+          <p class="text-lg font-bold text-gray-900 mb-3">$${p.price}.00</p>
+          <button
+            class="add-to-cart w-full bg-amber-500 hover:bg-amber-400 text-white text-sm font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-colors"
+            data-id="${p.id}"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // ── CART LOGIC ──
+    const cartCount  = document.getElementById('cartCount');
+    const cartItems  = document.getElementById('cartItems');
+    const cartTotal  = document.getElementById('cartTotal');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartBtn    = document.getElementById('cartBtn');
+    const closeCart  = document.getElementById('closeCart');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+
+    function updateCart() {
+      const keys = Object.keys(cart);
+      const totalQty = keys.reduce((a, k) => a + cart[k].qty, 0);
+      const totalPrice = keys.reduce((a, k) => a + cart[k].price * cart[k].qty, 0);
+      cartCount.textContent = totalQty;
+      cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+      if (keys.length === 0) {
+        cartItems.innerHTML = '<p class="text-gray-400 text-sm text-center pt-10">Your cart is empty.</p>';
+        return;
+      }
+      cartItems.innerHTML = keys.map(k => {
+        const item = cart[k];
+        return `
+          <div class="flex items-center gap-3">
+            <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm truncate">${item.name}</p>
+              <p class="text-amber-500 font-bold text-sm">$${item.price}.00</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button class="qty-btn w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold flex items-center justify-center transition-colors" data-id="${k}" data-dir="-1">−</button>
+              <span class="w-6 text-center text-sm font-semibold">${item.qty}</span>
+              <button class="qty-btn w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 text-xs font-bold flex items-center justify-center transition-colors" data-id="${k}" data-dir="1">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      cartItems.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const dir = parseInt(btn.dataset.dir);
+          cart[id].qty += dir;
+          if (cart[id].qty <= 0) delete cart[id];
+          updateCart();
+        });
+      });
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.add-to-cart');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const product = products.find(p => p.id === parseInt(id));
+      if (cart[id]) {
+        cart[id].qty++;
+      } else {
+        cart[id] = { name: product.name, price: product.price, img: product.img, qty: 1 };
+      }
+      btn.classList.add('cart-bounce');
+      setTimeout(() => btn.classList.remove('cart-bounce'), 200);
+      updateCart();
+      openCart();
+    });
+
+    document.addEventListener('click', e => {
+      const wbtn = e.target.closest('.wishlist-btn');
+      if (!wbtn) return;
+      const id = wbtn.dataset.id;
+      const heart = document.getElementById(`heart-${id}`);
+      if (wishlist.has(id)) {
+        wishlist.delete(id);
+        heart.setAttribute('fill', 'none');
+        heart.setAttribute('stroke', 'currentColor');
+      } else {
+        wishlist.add(id);
+        heart.setAttribute('fill', '#EF4444');
+        heart.setAttribute('stroke', '#EF4444');
+      }
+    });
+
+    function openCart() {
+      cartSidebar.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCartFn() {
+      cartSidebar.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    cartBtn.addEventListener('click', openCart);
+    closeCart.addEventListener('click', closeCartFn);
+    cartBackdrop.addEventListener('click', closeCartFn);
+  </script>
+</body>
+</html>
